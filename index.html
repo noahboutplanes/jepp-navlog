@@ -8,11 +8,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #0b1f44; --calc: #1d5fd1; --warn: #b42318; --ok: #157347; --line: #d8dde6;
-    --bg: #eef1f5; --panel: #ffffff; --muted: #5b6473;
+    --ink: #26251e; --calc: #2456d6; --warn: #b42318; --ok: #157347; --line: #c9c7c1;
+    --bg: #dfdedb; --panel: #ebeae7; --muted: #5f5d55;
+    /* taste-skill palette: stone-blueprint (stone paper, near-black ink, blueprint blue for calculated values). The sheet stays white paper and the yellow fill-in highlights keep their meaning. */
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); font-family: Inter, system-ui, sans-serif; color: #18202c; }
+  body { margin: 0; background: var(--bg); font-family: Inter, system-ui, sans-serif; color: #26251e; }
   .wrap { max-width: 1500px; margin: 0 auto; padding: 14px 16px 40px; }
 
   /* ---------- control panel ---------- */
@@ -20,22 +21,22 @@
   .bar h1 { font-size: 17px; margin: 0; font-weight: 700; letter-spacing: -.01em; }
   .bar h1 span { color: var(--muted); font-weight: 500; }
   .bar .sp { flex: 1; }
-  .btn { font: 600 13px Inter, sans-serif; border: 1px solid #c5ccd8; background: #fff; border-radius: 8px; padding: 7px 12px; cursor: pointer; color: #18202c; }
-  .btn:hover { background: #f4f6f9; }
+  .btn { font: 600 13px Inter, sans-serif; border: 1px solid #b9b7b0; background: #fff; border-radius: 8px; padding: 7px 12px; cursor: pointer; color: #26251e; }
+  .btn:hover { background: #f3f2ef; }
   .btn.danger.armed { background: var(--warn); color: #fff; border-color: var(--warn); }
   .legend { font-size: 12px; color: var(--muted); display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-  .sw { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: #18202c; }
-  .sw::before { content: ''; width: 18px; height: 12px; border-radius: 3px; border: 1px solid #c9ced8; }
+  .sw { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: #26251e; }
+  .sw::before { content: ''; width: 18px; height: 12px; border-radius: 3px; border: 1px solid #b9b7b0; }
   .sw.n::before { background: rgba(255, 207, 51, .55); } .sw.o::before { background: rgba(255, 220, 110, .2); }
   .sw.c::before { background: #fff; } .sw.c { color: var(--calc); }
   .steps { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-  .step { display: flex; gap: 8px; align-items: flex-start; text-align: left; flex: 1 1 200px; font: 500 12px/1.35 Inter, sans-serif; color: #18202c;
+  .step { display: flex; gap: 8px; align-items: flex-start; text-align: left; flex: 1 1 200px; font: 500 12px/1.35 Inter, sans-serif; color: #26251e;
     background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; cursor: pointer; }
-  .step:hover { border-color: #9fb3d9; }
+  .step:hover { border-color: #93a7dc; }
   .step .n { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 12px;
     background: #ffd23f; color: #3b2f00; }
   .step.done .n { background: var(--ok); color: #fff; }
-  .step.opt .n { background: #e6e9ef; color: #5b6473; }
+  .step.opt .n { background: #d3d2ce; color: #5f5d55; }
   .step b { display: block; font-size: 12.5px; }
   .step span { color: var(--muted); }
   .step.next { border-color: #e0b100; box-shadow: 0 0 0 2px rgba(255, 210, 63, .35); }
@@ -45,10 +46,10 @@
   .grp h3 { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
   .row { display: flex; gap: 8px; flex-wrap: wrap; }
   .fld { display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: var(--muted); }
-  .fld input, .fld select { font: 500 13px Inter, sans-serif; border: 1px solid #c5ccd8; border-radius: 6px; padding: 5px 6px; color: var(--ink); background: #fff; width: 78px; }
+  .fld input, .fld select { font: 500 13px Inter, sans-serif; border: 1px solid #b9b7b0; border-radius: 6px; padding: 5px 6px; color: var(--ink); background: #fff; width: 78px; }
   .fld select { width: auto; }
   .fld.w2 input { width: 64px; }
-  .out { font: 500 12.5px/1.55 Inter, sans-serif; color: #18202c; }
+  .out { font: 500 12.5px/1.55 Inter, sans-serif; color: #26251e; }
   .out b { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--calc); }
   .out .bad { color: var(--warn); font-weight: 600; }
   .out .good { color: var(--ok); font-weight: 600; }
@@ -66,10 +67,10 @@
   .sheet input.calc { color: var(--calc); font-weight: 500; }
   .sheet input.need { background: rgba(255, 207, 51, .42); }
   .sheet input.opt { background: rgba(255, 220, 110, .14); }
-  .sheet input::placeholder { color: #8a94a6; font-weight: 400; font-family: Inter, sans-serif; font-size: .78em; }
+  .sheet input::placeholder { color: #8c8a82; font-weight: 400; font-family: Inter, sans-serif; font-size: .78em; }
   .sheet input.warn { color: var(--warn) !important; }
   .sheet input:hover { background: rgba(255, 214, 10, .16); }
-  .sheet input:focus { background: rgba(29, 95, 209, .10); box-shadow: inset 0 0 0 1.5px var(--calc); }
+  .sheet input:focus { background: rgba(36, 86, 214, .10); box-shadow: inset 0 0 0 1.5px var(--calc); }
   .sheet input.calc:focus { color: var(--ink); }
   .pagehd { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font: 600 12px Inter, sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
   .pagehd .btn { text-transform: none; letter-spacing: 0; font-size: 12px; padding: 4px 10px; }
